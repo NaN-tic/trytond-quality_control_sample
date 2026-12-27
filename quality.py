@@ -105,15 +105,13 @@ class Sample(Workflow, ModelSQL, ModelView):
         return "%s%s" % (code, self.calculate_checksum(code))
 
     @classmethod
-    def create(cls, vlist):
-        pool = Pool()
-        Config = pool.get('quality.configuration')
-
-        sequence = Config(1).sample_sequence
-        for value in vlist:
-            if not value.get('code'):
-                value['code'] = sequence and sequence.get()
-        return super(Sample, cls).create(vlist)
+    def preprocess_values(cls, mode, values):
+        values = super().preprocess_values(mode, values)
+        if mode == 'create' and not values.get('code'):
+            Config = Pool().get('quality.configuration')
+            sequence = Config(1).sample_sequence
+            values['code'] = sequence and sequence.get()
+        return values
 
     @classmethod
     def copy(cls, samples, default=None):
