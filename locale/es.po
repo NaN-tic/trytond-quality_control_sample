@@ -145,3 +145,23 @@ msgstr "Realizado"
 msgctxt "view:quality.sample:"
 msgid "Quality Sample"
 msgstr "Muestra de calidad"
+
+msgctxt "model:ir.model.button,string:sample_done_button"
+msgid "Done"
+msgstr "Realizado"
+
+msgctxt "model:ir.rule.group,name:rule_group_quality_configuration_company"
+msgid "Quality Configuration Company"
+msgstr "Configuración de calidad por empresa"
+
+msgctxt "model:ir.rule.group,name:rule_group_quality_sample"
+msgid "Quality Sample"
+msgstr "Muestra de calidad"
+
+msgctxt "model:quality.configuration.company,string:"
+msgid "Quality Configuration Company"
+msgstr "Configuración de calidad por empresa"
+
+msgctxt "model:quality.sample,string:"
+msgid "Quality Sample"
+msgstr "Muestra de calidad"
